@@ -53,16 +53,31 @@ while (true) {
     if (action === "exit") {
         console.log("Goodbye!");
         break;
-    }
-    if (action === "add") {
+    
+}
+
+if (action === "add") {
+    try{
         let animal = readlineSync.question("Enter the animal's name: ");
         let fee = Number(readlineSync.question("Enter the adoption fee: "));
+
         addAnimal(animal, fee);
         console.log(`${animal} added with a fee of $${fee}.`);
-    } else if (action === "fee") {
+    } 
+    
+    catch (error){
+        console.log(error.message);
+        }
+    } 
+    else if (action === "fee") {
+        try {
         let animal = readlineSync.question("Enter the animal's name to find its adoption fee: ");
         console.log(`${animal}'s adoption fee is $${getAdoptionFee(animal)}.`);
-    } else {
+    } catch (error){
+        console.log(error.message);
+    }
+}
+    else {
         console.log("Invalid action. Please choose 'add', 'fee', or 'exit'.");
     }
 }
